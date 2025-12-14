@@ -1,0 +1,137 @@
+<div class="form-overlay">
+
+    <div class="form-container">
+
+        <h2 class="form-title">
+            {{ mode === 'add' ? 'Add Employee' : mode === 'edit' ? 'Edit Employee' : 'View Employee' }}
+        </h2>
+
+        <form #employeeForm="ngForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input 
+                    type="text"
+                    name="name"
+                    [(ngModel)]="employee.name"
+                    #nameRef="ngModel"
+                    [disabled]="isReadOnly"
+                    required
+                />
+                <div class="validation-error"
+                     *ngIf="(nameRef.dirty || employeeForm.submitted) && nameRef.errors?.['required']">
+                    Name is required
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input 
+                    type="text"
+                    name="company"
+                    [(ngModel)]="employee.company"
+                    #companyRef="ngModel"
+                    [disabled]="isReadOnly"
+                    required
+                />
+                <div class="validation-error"
+                     *ngIf="(companyRef.dirty || employeeForm.submitted) && companyRef.errors?.['required']">
+                    Company Name is required
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input 
+                    type="email"
+                    name="email"
+                    [(ngModel)]="employee.email"
+                    #emailRef="ngModel"
+                    [disabled]="isReadOnly"
+                    required
+                    pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                />
+
+                <div class="validation-error"
+                     *ngIf="(emailRef.dirty || employeeForm.submitted) && emailRef.errors?.['required']">
+                    Email is required
+                </div>
+
+                <div class="validation-error"
+                     *ngIf="(emailRef.dirty || employeeForm.submitted) 
+                            && !emailRef.errors?.['required']
+                            && emailRef.errors?.['pattern']">
+                    Enter a valid email address
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input 
+                    type="text"
+                    name="contact"
+                    [(ngModel)]="employee.contact"
+                    #contactRef="ngModel"
+                    [disabled]="isReadOnly"
+                    required
+                    pattern="^[0-9]{10}$"
+                />
+
+                <div class="validation-error"
+                     *ngIf="(contactRef.dirty || employeeForm.submitted) && contactRef.errors?.['required']">
+                    Contact Number is required
+                </div>
+
+                <div class="validation-error"
+                     *ngIf="(contactRef.dirty || employeeForm.submitted)
+                            && !contactRef.errors?.['required']
+                            && contactRef.errors?.['pattern']
+                            && employee.contact?.length !== 10">
+                    Contact Number must be exactly 10 digits
+                </div>
+
+                <div class="validation-error"
+                     *ngIf="(contactRef.dirty || employeeForm.submitted)
+                            && !contactRef.errors?.['required']
+                            && employee.contact?.length === 10
+                            && employee.contact?.startsWith('0')">
+                    Contact Number cannot start with 0
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Designation</label>
+                <input 
+                    type="text"
+                    name="designation"
+                    [(ngModel)]="employee.designation"
+                    #designationRef="ngModel"
+                    [disabled]="isReadOnly"
+                    required
+                />
+                <div class="validation-error"
+                     *ngIf="(designationRef.dirty || employeeForm.submitted) && designationRef.errors?.['required']">
+                    Designation is required
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button
+                    type="submit"
+                    class="btn-submit"
+                    *ngIf="!isReadOnly"
+                    [disabled]="employeeForm.invalid">
+                    Submit
+                </button>
+
+                <button 
+                    type="button"
+                    class="btn-cancel"
+                    (click)="closeForm()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

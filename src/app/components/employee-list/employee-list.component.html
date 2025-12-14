@@ -1,0 +1,81 @@
+<div class="employee-list-container">
+
+  <div class="employee-list-header">
+    <h2>Employees</h2>
+
+    <!-- Right side actions -->
+    <div class="right-actions">
+
+      <!-- Search box with clear icon -->
+      <div class="search-wrapper">
+        <input
+          type="text"
+          placeholder="Search By Name"
+          [(ngModel)]="searchTerm"
+          class="search-bar"
+        />
+
+        <img
+          *ngIf="searchTerm"
+          src="../../../assets/Icons/close.png"
+          alt="Clear Search"
+          class="clear-icon"
+          (click)="searchTerm=''"
+        />
+      </div>
+
+      <button class="btn-add" (click)="openAddEmployee()">
+        Add Employee
+      </button>
+    </div>
+  </div>
+
+  <div class="employee-table">
+    <div class="employee-table-header">
+      <span>Avatar</span>
+      <span>Name</span>
+      <span>Company</span>
+      <span>Email</span>
+      <span>Contact No</span>
+      <span>Designation</span>
+      <span>Actions</span>
+    </div>
+
+    <div class="employee-row" *ngFor="let emp of filteredEmployees()">
+      <div class="employee-avatar">
+        <app-avatar [avatarUrl]="emp.avatar"></app-avatar>
+      </div>
+
+      <span>{{ emp.name }}</span>
+      <span>{{ emp.company }}</span>
+      <span>{{ emp.email }}</span>
+      <span>{{ emp.contact }}</span>
+      <span>{{ emp.designation }}</span>
+
+      <span class="employee-actions">
+        <img
+          src="../../../assets/Icons/edit.png"
+          alt="Edit"
+          title="Edit"
+          class="action-icon"
+          (click)="openEdit(emp)"
+        />
+        <img
+          src="../../../assets/Icons/delete.png"
+          alt="Delete"
+          title="Delete"
+          class="action-icon"
+          (click)="openDelete(emp)"
+        />
+        <img
+          src="../../../assets/Icons/view.png"
+          alt="View"
+          title="View"
+          class="action-icon"
+          (click)="openView(emp)"
+        />
+      </span>
+    </div>
+  </div>
+
+</div>
